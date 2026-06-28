@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Search</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background: url("https://images.unsplash.com/photo-1518770660439-4636190af475") no-repeat center center/cover;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* ✅ FONT UPDATED */
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* MAIN CONTAINER */
+.search-box{
+    width: 650px;
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+
+    font-size:18px; /* 🔥 increased */
+}
+
+/* HEADING */
+h3{
+    font-size: 32px; /* 🔥 increased */
+    font-weight: bold;
+}
+
+/* TABLE */
+.table{
+    margin-top:20px;
+    font-size:16px; /* 🔥 increased */
+}
+
+th{
+    background:#343a40;
+    color:white;
+    font-size:18px; /* 🔥 increased */
+}
+
+/* INPUT + SELECT */
+.form-control{
+    height:50px;
+    font-size:18px;
+}
+
+/* BUTTONS */
+.btn{
+    margin-top:10px;
+    font-size:18px;
+    height:48px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="search-box text-center">
+
+<h3>Product Search</h3>
+<p style="font-size:18px;">Welcome {{session['user']}}</p>
+
+<form method="POST">
+
+<input name="id" class="form-control mb-3" placeholder="Enter Product ID" required>
+
+<select name="mode" class="form-control mb-3">
+<option value="vulnerable">Vulnerable</option>
+<option value="secure">Secure</option>
+</select>
+
+<button class="btn btn-success w-100">Search</button>
+
+</form>
+
+{% if results %}
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover text-center">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Price</th>
+<th>Category</th>
+</tr>
+
+{% for r in results %}
+<tr>
+<td>{{r[0]}}</td>
+<td>{{r[1]}}</td>
+<td>{{r[2]}}</td>
+<td>{{r[3]}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+{% endif %}
+
+<a href="/user-login" class="btn btn-secondary w-100">⬅ Back</a>
+<a href="/logout" class="btn btn-danger w-100">Logout</a>
+
+</div>
+
+</body>
+</html>

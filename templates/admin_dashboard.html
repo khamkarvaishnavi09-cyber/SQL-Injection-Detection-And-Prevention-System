@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background: url("https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1600&q=80") no-repeat center center/cover;
+    height:100vh;
+    font-family:"Times New Roman";
+}
+
+/* DARK OVERLAY */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.75);
+    top:0;
+    left:0;
+}
+
+/* MAIN BOX */
+.dashboard{
+    position:relative;
+    width: 550px;
+    min-height: 420px;
+    margin:auto;
+    top:50%;
+    transform:translateY(-50%);
+    background: rgba(0,0,0,0.85);
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,255,150,0.3);
+    z-index:1;
+}
+
+/* HEADING */
+h2{
+    font-size:32px;
+    color:#00ffcc;
+    margin-bottom:25px;
+}
+
+/* BUTTONS */
+.btn{
+    font-size:18px;
+    height:50px;
+    margin-bottom:15px;
+}
+
+/* BOTTOM BUTTON */
+.bottom-btn{
+    margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h2>Admin Dashboard</h2>
+
+<a href="/logs" class="btn btn-primary w-100">📊 View Logs</a>
+
+<a href="/blocked-users" class="btn btn-danger w-100">🚫 View Blocked Users</a>
+
+<a href="/logout" class="btn btn-warning w-100">Logout</a>
+
+<a href="/admin-login" class="btn btn-secondary w-100 bottom-btn">⬅ Back to Login</a>
+
+</div>
+
+</body>
+</html>

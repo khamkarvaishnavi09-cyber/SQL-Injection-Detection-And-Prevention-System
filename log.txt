@@ -1,0 +1,74 @@
+Input: 1 | Query: SELECT * FROM products WHERE id = '1'
+Input: admin | Query: SELECT * FROM users WHERE username = ? AND password = ?
+Input: admin | Query: SELECT * FROM users WHERE username = 'admin' AND password = 'admin123'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: 1 | Query: SELECT * FROM products WHERE id='1'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: 101 | Query: SELECT * FROM products WHERE id='101'
+[NORMAL] Input: 102 | Query: SELECT * FROM products WHERE id='102'
+[NORMAL] Input: 102 | Query: SELECT * FROM products WHERE id='102'
+[NORMAL] Input: 111 | Query: SELECT * FROM products WHERE id='111'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: 101 | Query: SELECT * FROM products WHERE id='101'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: 101 | Query: SELECT * FROM products WHERE id='101'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: Vaishnavi | Query: SELECT * FROM users WHERE username='Vaishnavi' AND password='vaishnavi123'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+[NORMAL] Input: 101 | Query: SELECT * FROM products WHERE id='101'
+[NORMAL] Input: 101 | Query: SELECT * FROM products WHERE id='101'
+[NORMAL] Input: admin | Query: SELECT * FROM users WHERE username=? AND password=?
+2026-04-27 23:53:37 | NORMAL | User: ram | Input: ram | Query: SELECT * FROM users WHERE username='ram' AND password='ram12'
+2026-04-27 23:53:49 | NORMAL | User: admin | Input: admin | Query: SELECT * FROM users WHERE username='admin' AND password='admin123'
+2026-04-27 23:53:54 | NORMAL | User: admin | Input: 101 | Query: SELECT * FROM products WHERE id='101'
+2026-04-28 00:18:29 | NORMAL | User:user1 | Input:101 | Query:SELECT * FROM products WHERE id='101'
+2026-04-28 00:18:43 | NORMAL | User:user1 | Input:200 | Query:SELECT * FROM products WHERE id='200'
+2026-04-28 00:18:54 | NORMAL | User:user1 | Input:104 | Query:SELECT * FROM products WHERE id='104'
+2026-04-28 00:19:05 | NORMAL | User:user1 | Input:102 | Query:SELECT * FROM products WHERE id='102'
+2026-04-28 00:25:38 | NORMAL | User:vaishnavi | Input:101 | Query:SELECT * FROM products WHERE id='101'
+2026-04-28 00:25:44 | NORMAL | User:vaishnavi | Input:101 | Query:SELECT * FROM products WHERE id=?
+2026-04-28 00:25:52 | NORMAL | User:vaishnavi | Input:102 | Query:SELECT * FROM products WHERE id='102'
+2026-04-28 00:26:22 | NORMAL | User:vaishnavi | Input: | Query:SELECT * FROM products WHERE id=''
+2026-04-28 00:26:28 | NORMAL | User:vaishnavi | Input:105 | Query:SELECT * FROM products WHERE id='105'
+2026-04-28 00:27:52 | NORMAL | User:vaishnavi | Input:110 | Query:SELECT * FROM products WHERE id='110'
+2026-04-28 00:37:24 | NORMAL | ritika | 101 | SELECT * FROM products WHERE id='101'
+2026-04-28 00:39:27 | NORMAL | Priya | 115 | SELECT * FROM products WHERE id='115'
+2026-04-28 00:39:39 | NORMAL | Priya | 115 | SELECT * FROM products WHERE id=?
+2026-04-28 00:43:03 | NORMAL | User:Rohan | Input:120 | Query:SELECT * FROM products WHERE id='120'
+2026-04-28 00:43:22 | NORMAL | User:Rohan | Input:115 | Query:SELECT * FROM products WHERE id='115'
+2026-04-28 00:45:30 | ATTACK | User:Rohan | Input:' OR '1'='1 | Query:SELECT * FROM products WHERE id='' OR '1'='1'
+2026-04-28 00:45:56 | ATTACK | User:Rohan | Input:1' OR '1'='1 | Query:SELECT * FROM products WHERE id='1' OR '1'='1'
+2026-04-28 00:46:04 | ATTACK | User:Rohan | Input:1' OR '1'='1 | Query:SELECT * FROM products WHERE id=?
+2026-04-28 00:51:17 | NORMAL | User:Ritika | Input:101 | Query:SELECT * FROM products WHERE id='101'
+2026-04-28 00:59:47 | NORMAL | User:Ritika | Input:101 | Query:SELECT * FROM products WHERE id='101'
+2026-04-28 01:01:23 | NORMAL | User:Ritika | Input:101 | Query:SELECT * FROM products WHERE id='101'
+2026-04-28 01:06:25 | NORMAL | User:Ritika | Input:101 | Query:SELECT * FROM products WHERE id='101'
+2026-04-28 10:05:51 | NORMAL | User:Ritika | Input:102 | Query:SELECT * FROM products WHERE id='102'
+2026-04-28 10:07:47 | ATTACK | User:Ritika | Input:' OR '1'='1 | Query:SELECT * FROM products WHERE id='' OR '1'='1'
+2026-04-28 10:09:16 | NORMAL | User:Ritika | Input:103 | Query:SELECT * FROM products WHERE id='103'
+2026-04-28 10:09:32 | ATTACK | User:Ritika | Input:' OR '1'='1 | Query:SELECT * FROM products WHERE id='' OR '1'='1'
+2026-04-28|11:29:17|Ritika|101|SELECT * FROM products WHERE id='101'|NORMAL
+2026-04-28|11:29:24|Ritika|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
+2026-04-28|12:04:09|Ritika|10|SELECT * FROM products WHERE id='10'|NORMAL
+2026-04-28|12:04:18|Ritika|105|SELECT * FROM products WHERE id='105'|NORMAL
+2026-04-28|12:04:23|Ritika|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
+2026-04-28|19:30:12|Ritika|101|SELECT * FROM products WHERE id='101'|NORMAL
+2026-04-28|19:34:02|Ritika|101|SELECT * FROM products WHERE id='101'|NORMAL
+2026-04-28|19:34:25|Ritika|110|SELECT * FROM products WHERE id=?|NORMAL
+2026-04-28|20:15:48|Ritika|101|SELECT * FROM products WHERE id='101'|NORMAL
+2026-04-28|20:16:29|Ritika|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
+2026-04-28|21:04:26|Vaishnavi|115|SELECT * FROM products WHERE id='115'|NORMAL
+2026-04-28|21:04:35|Vaishnavi|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
+2026-04-28|21:06:23|Vaishnavi|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
+2026-04-28|21:45:32|Kavya|115|SELECT * FROM products WHERE id='115'|NORMAL
+2026-04-28|21:45:40|Kavya|110|SELECT * FROM products WHERE id='110'|NORMAL
+2026-04-28|21:46:09|Kavya|OR 1=1|SELECT * FROM products WHERE id='OR 1=1'|ATTACK
+2026-04-28|21:46:21|Kavya|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
+2026-04-28|23:01:26|Arjun|101|SELECT * FROM products WHERE id='101'|NORMAL
+2026-04-28|23:01:40|Arjun|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
+2026-04-28|23:02:57|Arjun|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
+2026-04-29|11:21:30|Priya|115|SELECT * FROM products WHERE id='115'|NORMAL
+2026-04-29|11:21:45|Priya|' OR '1'='1|SELECT * FROM products WHERE id='' OR '1'='1'|ATTACK
